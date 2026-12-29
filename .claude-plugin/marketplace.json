@@ -1,0 +1,1 @@
+{ "name": "usage-bar-mods", "owner": { "name": "usage-bar contributors" }, "plugins": [ { "name": "usage-bar", "source": "./usage-bar", "description": "Context and rate-limit band with a mecha mascot" } ] }
