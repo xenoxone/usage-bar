@@ -33,7 +33,7 @@ export const THEMES: Record<string, Theme> = {
 
 export const EFFECTS = ['auto', 'stars', 'snow', 'rain', 'bubbles', 'petals', 'fireflies', 'matrix', 'aurora', 'storm', 'lightning', 'sunny', 'tet', 'noel', 'newyear', 'none'] as const
 
-export const DEFAULT_LOOK: Look = { font: 'default', theme: 'midnight', fx: 'auto', gender: 'neutral', view: 'close' }
+export const DEFAULT_LOOK: Look = { font: 'default', theme: 'midnight', fx: 'auto', gender: 'neutral', view: 'close', age: 'adult', art: 'color' }
 
 // How close the mascot is framed: the whole figure, then the body and the head inside it.
 export const VIEWS: Record<string, { frame: string; body: string; head: string }> = {

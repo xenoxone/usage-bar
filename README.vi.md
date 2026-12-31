@@ -2,7 +2,7 @@
 
 [English](README.md) · **Tiếng Việt**
 
-Một dải động phía trên khung chat Claude Code, cho biết context và hạn mức còn lại, kèm mascot mecha biết biểu cảm theo việc đang diễn ra.
+Một dải động phía trên khung chat Claude Code, cho biết context và hạn mức còn lại, kèm mascot thuộc một trong tám chủ đề, biết biểu cảm theo việc đang diễn ra.
 
 ![usage-bar](docs/hero.svg)
 
@@ -46,6 +46,28 @@ Màu thanh đổi theo mức dùng: xanh dưới 50%, vàng từ 50%, cam từ 7
 | để chờ 45 giây | ngáp, gật gù |
 
 Khen và chê được nhận ra từ một danh sách từ tiếng Việt (có dấu) và tiếng Anh, nên có thể bỏ sót hoặc hiểu nhầm.
+
+## Chủ đề
+
+![themes](docs/themes.svg)
+
+`/usage-bar theme <name>` đổi chủ đề, còn `/usage-bar <tên nhân vật>` chọn thẳng một nhân vật.
+
+| Chủ đề | Nhân vật | Giới tính | Tuổi |
+| --- | --- | --- | --- |
+| `mecha` (mặc định) | robot, thú cưng và 12 con giáp | có | |
+| `anime` | `student`, `maid`, `samurai`, `shiro`, `kaze`, `rin` | có | có |
+| `donghua` | `immortal`, `wuxia`, `sovereign` | có | có |
+| `chibi` | `bunny`, `panda`, `chef` | có | có |
+| `superhero` | `comet`, `volt`, `shade` | có | có |
+| `retrogame` | `knight`, `wizard`, `rogue` | có | có |
+| `alien` | `grey`, `octo`, `blob`, `crystal` | | |
+| `moba` | `duelist`, `rime`, `falconer`, `sage`, `golem`, `voltling` | | |
+
+- **Tuổi:** `/usage-bar age tre|teen|truongthanh|trungnien|laonien`
+- **Đen trắng** (anime và donghua): `/usage-bar art dentrang`, quay lại bằng `art mau`
+
+![anime and donghua in color and ink](docs/ink.svg)
 
 ## Mascot
 
@@ -97,7 +119,10 @@ Ngày Tết được ghi sẵn đến năm 2035.
 | `/usage-bar` | ẩn hoặc hiện dải |
 | `/usage-bar list` | xem mọi lựa chọn |
 | `/usage-bar auto` | mascot theo con giáp của năm (mặc định) |
-| `/usage-bar <mascot>` | chọn mascot |
+| `/usage-bar <mascot>` | chọn mascot hoặc nhân vật |
+| `/usage-bar theme <tên>` | mecha, anime, donghua, chibi, superhero, retrogame, alien, moba |
+| `/usage-bar age <tên>` | tre, teen, truongthanh, trungnien, laonien |
+| `/usage-bar art mau\|dentrang` | màu hoặc đen trắng (anime, donghua) |
 | `/usage-bar view gan\|vai\|nua` | cận mặt, đầu và vai, gần nửa thân (hoặc `close`, `bust`, `half`) |
 | `/usage-bar gender nam\|nu\|neutral` | dáng và trang phục (hoặc `male`, `female`) |
 | `/usage-bar font <tên>` | đổi font |

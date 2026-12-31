@@ -3,8 +3,9 @@ import type { EngineInterface, Register } from 'claude-code'
 
 import type { Mood, Snap } from '../types'
 import { ALIASES } from './skins'
+import { AGES } from './people'
 import { DEFAULT_LOOK, EFFECTS, FONTS, season, THEMES, VIEWS, zodiac } from './style'
-import { banner, DEFAULT_SKIN, SKINS, WIDTH } from './art'
+import { banner, CASTS, DEFAULT_SKIN, SKINS, WIDTH } from './art'
 import type { Meter } from './art'
 
 const isHidden = atom({ plugin: 'usage-bar', key: 'isHidden' } as const, false)
@@ -15,25 +16,29 @@ const snap = atom({ plugin: 'usage-bar', key: 'snap' } as const, null)
 const moodAtom = atom({ plugin: 'usage-bar', key: 'mood' } as const, 'idle' as Mood)
 
 // the settings a command changes besides the mascot: word typed -> field and its choices
-const OPTIONS: Record<string, { field: 'font' | 'theme' | 'fx' | 'gender' | 'view'; choices: readonly string[] }> = {
+const OPTIONS: Record<string, { field: 'font' | 'theme' | 'fx' | 'gender' | 'view' | 'age' | 'art'; choices: readonly string[] }> = {
   font: { field: 'font', choices: Object.keys(FONTS) },
   color: { field: 'theme', choices: Object.keys(THEMES) },
   fx: { field: 'fx', choices: EFFECTS },
   gender: { field: 'gender', choices: ['male', 'female', 'neutral'] },
   view: { field: 'view', choices: Object.keys(VIEWS) },
+  age: { field: 'age', choices: AGES },
+  art: { field: 'art', choices: ['color', 'ink'] },
 }
 
 // Vietnamese words for some choices, with or without accents ("nửa thân" is read by its first word)
 const VIETNAMESE: Record<string, Record<string, string>> = {
-  gender: { nam: 'male', nu: 'female', 'nữ': 'female' },
+  gender: { nam: 'male', nu: 'female', 'nữ': 'female', trai: 'male', gai: 'female', 'gái': 'female' },
+  age: { tre: 'child', 'trẻ': 'child', thieunien: 'teen', 'thiếu': 'teen', truongthanh: 'adult', 'trưởng': 'adult', trungnien: 'middle', 'trung': 'middle', laonien: 'elder', 'lão': 'elder', gia: 'elder', 'già': 'elder' },
+  art: { mau: 'color', 'màu': 'color', dentrang: 'ink', den: 'ink', 'đen': 'ink' },
   view: { gan: 'close', 'gần': 'close', can: 'close', 'cận': 'close', vai: 'bust', nua: 'half', 'nửa': 'half' },
 }
 
 const help = () =>
   [
-    `Mascots: auto (this year's zodiac animal), ${Object.keys(SKINS).join(', ')}`,
+    ...Object.entries(CASTS).map(([theme, names]) => `${theme}: ${theme === 'mecha' ? 'auto, ' : ''}${names.join(', ')}`),
     ...Object.entries(OPTIONS).map(([word, o]) => `${word}: ${o.choices.join(', ')}`),
-    'Use /usage-bar <mascot>, /usage-bar font|color|fx|gender|view <name>, /usage-bar reset, or /usage-bar to hide and show.',
+    'Use /usage-bar theme <name>, /usage-bar <mascot>, /usage-bar age <name>, /usage-bar font|color|fx|gender|view <name>, /usage-bar reset, or /usage-bar to hide and show.',
   ].join('\n')
 
 // every change of mood bumps this, so an older timer does not undo a newer mood
@@ -130,6 +135,15 @@ export const register: Register = (on) => {
       await show()
       return { text: 'Usage bar reset' }
     }
+    if (first === 'theme' || first === 'chude') {
+      const theme = typedSecond === 'retro' ? 'retrogame' : typedSecond
+      if (!Object.hasOwn(CASTS, theme)) return { text: `theme: ${Object.keys(CASTS).join(', ')}` }
+      const picked = theme === 'mecha' ? DEFAULT_SKIN : CASTS[theme]![0]!
+      await update($, skinAtom, () => picked)
+      await $.store.set('skin', picked)
+      await show()
+      return { text: `theme: ${theme} (${CASTS[theme]!.join(', ')})` }
+    }
     if (Object.hasOwn(OPTIONS, first)) {
       const { field, choices } = OPTIONS[first]!
       if (!choices.includes(second)) return { text: `${first}: ${choices.join(', ')}` }
@@ -154,7 +168,7 @@ export const register: Register = (on) => {
   })
 
   on('session.start', async ($, e, next) => {
-    await $.command.register({ name: 'usage-bar', description: 'Show or hide the usage bar, or change its mascot, font, color and effect', argumentHint: '[auto|mascot|view|gender|font|color|fx|list|reset]' }).catch(() => {})
+    await $.command.register({ name: 'usage-bar', description: 'Show or hide the usage bar, or change its mascot, font, color and effect', argumentHint: '[theme|mascot|age|gender|view|art|font|color|fx|list|reset]' }).catch(() => {})
     const hidden = (await $.store.get('isHidden').catch(() => undefined)) === true
     await update($, isHidden, () => hidden)
     const look = await $.store.get('look').catch(() => undefined)

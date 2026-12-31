@@ -144,6 +144,14 @@ const party = (gender: Gender) =>
 
 const OUTFITS: Record<string, (gender: Gender) => string> = { tet: aoDai, noel: santa, newyear: party }
 
+export const holiday = (gender: Gender, fx: string, tone: string) => {
+  const outfit = OUTFITS[fx]
+  if (!outfit) return ''
+  const cut: Gender = gender === 'female' ? 'female' : 'male'
+  const flesh = (neck(cut) + outfit(cut)).replace('fill="#475569"', `fill="${tone}"`).replace('stroke="#1e293b"', `stroke="${tone}"`).replaceAll('r="3" fill="#cbd5e1"', `r="3" fill="${tone}"`)
+  return cut === 'female' ? `<g transform="translate(-8 0) scale(1.16 1)">${flesh}</g>` : flesh
+}
+
 export const body = (skin: string, gender: Gender, fx: string, color: string, mood: Mood) => {
   const outfit = OUTFITS[fx]
   // holiday clothes come in two cuts; neutral wears the straight one

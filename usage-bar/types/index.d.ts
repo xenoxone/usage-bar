@@ -8,7 +8,7 @@ export type Snap = {
 }
 export type Mood = 'idle' | 'typing' | 'working' | 'happy' | 'curious' | 'error' | 'praised' | 'sad' | 'sleepy'
 
-export type Look = { font: string; theme: string; fx: string; gender: string; view: string }
+export type Look = { font: string; theme: string; fx: string; gender: string; view: string; age: string; art: string }
 
 declare module 'claude-code' {
   interface PluginState {

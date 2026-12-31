@@ -1,12 +1,23 @@
 // The whole band as one animated SVG: background, mecha head with moods, three meters.
 import type { Look, Mood } from '../types'
 import { background, DEFAULT_LOOK, FONTS, THEMES, trimmings, VIEWS } from './style'
-import { DEFAULT_SKIN, EXTRA_SKINS } from './extra'
+import { DEFAULT_SKIN, EXTRA_PEOPLE, EXTRA_SKINS } from './extra'
 import { anim, BASE_SKINS, move } from './skins'
-import { body, face, headwear } from './costume'
+import { body, face, headwear, holiday } from './costume'
+import { DRAWN } from './drawn'
+import type { Drawn } from './drawn'
+import { HEROES } from './moba'
+import { AGES, PEOPLE } from './people'
+import type { Age, Person } from './people'
 import type { Gender } from './costume'
 
-export const SKINS = { ...EXTRA_SKINS, ...BASE_SKINS }
+const CAST: Record<string, Person> = { ...DRAWN, ...EXTRA_PEOPLE, ...PEOPLE, ...HEROES }
+const MECHA = { ...EXTRA_SKINS, ...BASE_SKINS }
+export const SKINS: Record<string, unknown> = { ...MECHA, ...CAST }
+
+// every theme and the mascots it holds, the first being the one a theme switch picks
+export const CASTS: Record<string, string[]> = { mecha: Object.keys(MECHA) }
+for (const [name, p] of Object.entries(CAST)) (CASTS[p.theme] ??= []).push(name)
 export { DEFAULT_SKIN }
 
 export const WIDTH = 960
@@ -16,7 +27,7 @@ export type Meter = { label: string; icon: 'chip' | 'clock' | 'calendar'; color:
 
 const MOOD_COLOR: Record<Mood, string> = { idle: '#2dd4bf', typing: '#38bdf8', working: '#fb923c', happy: '#a3e635', curious: '#facc15', error: '#f87171', praised: '#f472b6', sad: '#60a5fa', sleepy: '#a5b4fc' }
 
-const head = (mood: Mood, picked: string, outfit: string, gender: Gender, view: string) => {
+const head = (mood: Mood, picked: string, outfit: string, gender: Gender, view: string, age: string, line: string) => {
   const at = VIEWS[view] ?? VIEWS.close!
   // the pilot pair has a mascot of each gender
   const skin = gender === 'female' && picked === 'mecha-boy' ? 'mecha-girl' : gender === 'male' && picked === 'mecha-girl' ? 'mecha-boy' : picked
@@ -32,7 +43,23 @@ const head = (mood: Mood, picked: string, outfit: string, gender: Gender, view: 
     sad: move('rotate', '-5 50 80;-7 50 80;-5 50 80', 3.5),
     sleepy: move('rotate', '0 50 80;8 50 80;8 50 80;0 50 80', 4),
   }
-  const draw = SKINS[skin] ?? SKINS.scout!
+  const who = CAST[skin]
+  if (who && 'dressed' in who) {
+    const isFixed = who.theme === 'moba' // arena heroes keep their own gender, age and gear
+    const sex = gender === 'neutral' || isFixed ? who.lean : gender
+    const years: Age = !isFixed && AGES.includes(age as Age) ? (age as Age) : 'adult'
+    const dress = isFixed ? '' : outfit
+    return `<g>${motion[mood]}<g transform="${at.head}">${(who as Drawn).dressed(sex, years, mood, dress, line === 'ink')}${line === 'ink' ? '' : headwear(sex, dress)}</g></g>`
+  }
+  if (who?.still) return `<g>${motion[mood]}<g transform="${at.head}">${who.head(who.lean, 'adult', mood)}</g></g>`
+  if (who) {
+    const sex = gender === 'neutral' ? who.lean : gender
+    const years: Age = AGES.includes(age as Age) ? (age as Age) : 'adult'
+    const ageless = who.theme === 'alien' || who.theme === 'moba'
+    const dressed = ageless ? '' : holiday(sex, outfit, '#ffd9bb')
+    return `<g>${motion[mood]}<g transform="${at.body}">${dressed || who.body(sex, years, mood)}</g><g transform="${at.head}">${who.head(sex, years, mood)}${headwear(sex, outfit)}</g></g>`
+  }
+  const draw = MECHA[skin] ?? MECHA.scout!
   return `<g>${motion[mood]}<g transform="${at.body}">${body(skin, gender, outfit, color, mood)}</g><g transform="${at.head}">${draw(mood, color)}${face(gender, skin)}${headwear(gender, outfit)}</g></g>`
 }
 
@@ -86,7 +113,7 @@ export const banner = (mood: Mood, meters: Meter[], skin = DEFAULT_SKIN, look: L
   const glow = mood === 'idle' ? '#818cf8' : MOOD_COLOR[mood]
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${WIDTH}" height="${HEIGHT}" font-family="${font.family}">
 ${background(look, glow, mood === 'working' ? 0.35 : 1, WIDTH, HEIGHT)}
-<g clip-path="url(#frame)"><g transform="${(VIEWS[look.view] ?? VIEWS.close!).frame}">${head(mood, skin, look.fx, look.gender as Gender, look.view)}</g></g>
+<g clip-path="url(#frame)"><g transform="${(VIEWS[look.view] ?? VIEWS.close!).frame}">${head(mood, skin, look.fx, look.gender as Gender, look.view, look.age, look.art)}</g></g>
 ${badge(mood)}
 <text x="177" y="66" font-size="14" font-weight="700" text-anchor="middle" fill="${glow}">${caption[mood]}</text>
 <g transform="translate(0 6)">${meters.map((m, i) => meter(m, 234 + i * 242, 222, font.scale, theme.card)).join('')}</g>

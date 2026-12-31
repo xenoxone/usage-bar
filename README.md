@@ -2,7 +2,7 @@
 
 **English** · [Tiếng Việt](README.vi.md)
 
-An animated band above the Claude Code prompt that shows how much context and quota you have left, with a mecha mascot that reacts to what the session is doing.
+An animated band above the Claude Code prompt that shows how much context and quota you have left, with a mascot from one of eight themes that reacts to what the session is doing.
 
 ![usage-bar](docs/hero.svg)
 
@@ -46,6 +46,28 @@ Each meter changes color as it fills: green below 50%, yellow from 50%, orange f
 | you leave it for 45 seconds | yawns and dozes |
 
 Praise and complaints are recognised from a short list of English and Vietnamese words, so it can miss some or misread a request.
+
+## Themes
+
+![themes](docs/themes.svg)
+
+`/usage-bar theme <name>` switches theme, and `/usage-bar <character>` picks one directly.
+
+| Theme | Characters | Gender | Age |
+| --- | --- | --- | --- |
+| `mecha` (default) | robots, pets and the 12 zodiac animals | yes | |
+| `anime` | `student`, `maid`, `samurai`, `shiro`, `kaze`, `rin` | yes | yes |
+| `donghua` | `immortal`, `wuxia`, `sovereign` | yes | yes |
+| `chibi` | `bunny`, `panda`, `chef` | yes | yes |
+| `superhero` | `comet`, `volt`, `shade` | yes | yes |
+| `retrogame` | `knight`, `wizard`, `rogue` | yes | yes |
+| `alien` | `grey`, `octo`, `blob`, `crystal` | | |
+| `moba` | `duelist`, `rime`, `falconer`, `sage`, `golem`, `voltling` | | |
+
+- **Age:** `/usage-bar age child|teen|adult|middle|elder`
+- **Black and white** (anime and donghua): `/usage-bar art ink`, back with `art color`
+
+![anime and donghua in color and ink](docs/ink.svg)
 
 ## Mascots
 
@@ -98,6 +120,9 @@ Lunar New Year dates are built in up to 2035.
 | `/usage-bar list` | list every choice |
 | `/usage-bar auto` | the zodiac animal of the current lunar year (default) |
 | `/usage-bar <mascot>` | pick a mascot |
+| `/usage-bar theme <name>` | mecha, anime, donghua, chibi, superhero, retrogame, alien, moba |
+| `/usage-bar age <name>` | child, teen, adult, middle, elder |
+| `/usage-bar art color\|ink` | color or black and white (anime, donghua) |
 | `/usage-bar view close\|bust\|half` | face close-up, head and shoulders, or about half the body (also `gan`, `vai`, `nua`) |
 | `/usage-bar gender male\|female\|neutral` | build and clothes (also `nam`, `nu`) |
 | `/usage-bar font <name>` | change the font |

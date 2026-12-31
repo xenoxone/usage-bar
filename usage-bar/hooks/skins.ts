@@ -21,7 +21,7 @@ export const eyes = (mood: Mood, color: string, y: number, gap: number, kind: 'b
   const both = open(l, 1) + open(r, -1)
   const stroke = (d: string) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`
   const heart = (x: number) => `<path d="M${x} ${y + 6}c-11-7-6-15 0-9 6-6 11 2 0 9Z" fill="#fb7185"/>`
-  if (mood === 'idle') return `<g>${both}${anim('opacity', '1;1;0;1', 3.5)}</g>`
+  if (mood === 'idle') return `<g>${both}${anim('opacity', '1;1;1;1;1;1;1;1;1;1;1;1;1;1;0.1;1', 3.5)}</g>`
   if (mood === 'typing') return `<g>${both}${move('translate', '-2.5 0;2.5 0;-2.5 0', 1.6)}</g>`
   if (mood === 'working') return `<g>${both}${anim('opacity', '1;0.25;1', 0.45)}</g>`
   if (mood === 'happy') return stroke(`M${l - 6} ${y + 2}q6-9 12 0M${r - 6} ${y + 2}q6-9 12 0`)
