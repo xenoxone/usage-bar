@@ -3,6 +3,8 @@ import type { EngineInterface, Register } from 'claude-code'
 
 import type { Mood, Snap } from '../types'
 import { ALIASES } from './skins'
+import { CHIP_KINDS, clock, modelName, span } from './chips'
+import type { Chip, ChipKind } from './chips'
 import { AGES } from './people'
 import { DEFAULT_LOOK, EFFECTS, FONTS, season, THEMES, VIEWS, zodiac } from './style'
 import { banner, CASTS, DEFAULT_SKIN, SKINS, WIDTH } from './art'
@@ -11,6 +13,35 @@ import type { Meter } from './art'
 const isHidden = atom({ plugin: 'usage-bar', key: 'isHidden' } as const, false)
 const skinAtom = atom({ plugin: 'usage-bar', key: 'skin' } as const, DEFAULT_SKIN as string)
 const lookAtom = atom({ plugin: 'usage-bar', key: 'look' } as const, DEFAULT_LOOK)
+const infoAtom = atom({ plugin: 'usage-bar', key: 'info' } as const, { isOn: true, hidden: [] as string[] })
+// bumped when the cache goes cold, so the band is drawn again
+const beat = atom({ plugin: 'usage-bar', key: 'beat' } as const, 0)
+let coolsAt = 0
+
+// words for the chips besides their own names
+const CHIP_WORDS: Record<string, ChipKind> = { chiphi: 'cost', thoigian: 'time', luot: 'turns' }
+
+// The figures under the meters, leaving out what is switched off or not known yet.
+async function figures($: EngineInterface, hidden: string[]): Promise<Chip[]> {
+  const now = await $.clock.now()
+  const usage = await $.session.usage()
+  const cache = usage.promptCache
+  const until = cache?.expiresAt
+  const isWarm = !!cache?.isWarm && (until === undefined || until > now)
+  if (isWarm && until !== undefined && until !== coolsAt) {
+    coolsAt = until
+    $.clock.after(until - now + 500, () => void update($, beat, n => n + 1).catch(() => {}))
+  }
+  const value: Record<ChipKind, Chip | null> = {
+    model: { kind: 'model', value: modelName(await $.session.model()) },
+    cache: cache ? { kind: 'cache', value: isWarm && until !== undefined ? clock(until) : '', state: isWarm ? 'warm' : 'cold' } : null,
+    cost: usage.cost ? { kind: 'cost', value: `$${usage.cost.usd.toFixed(2)}` } : null,
+    time: { kind: 'time', value: span(now - usage.startedAt) },
+    turns: { kind: 'turns', value: String(await $.session.turns()) },
+  }
+  return CHIP_KINDS.filter(k => !hidden.includes(k)).flatMap(k => value[k] ?? [])
+}
+
 const snap = atom({ plugin: 'usage-bar', key: 'snap' } as const, null)
 
 const moodAtom = atom({ plugin: 'usage-bar', key: 'mood' } as const, 'idle' as Mood)
@@ -38,6 +69,7 @@ const help = () =>
   [
     ...Object.entries(CASTS).map(([theme, names]) => `${theme}: ${theme === 'mecha' ? 'auto, ' : ''}${names.join(', ')}`),
     ...Object.entries(OPTIONS).map(([word, o]) => `${word}: ${o.choices.join(', ')}`),
+    'info: on, off, all, model, cache, cost, time, turns (use /usage-bar info <name>)',
     'Use /usage-bar theme <name>, /usage-bar <mascot>, /usage-bar age <name>, /usage-bar font|color|fx|gender|view <name>, /usage-bar reset, or /usage-bar to hide and show.',
   ].join('\n')
 
@@ -130,10 +162,27 @@ export const register: Register = (on) => {
     if (typed === 'reset') {
       await update($, lookAtom, () => DEFAULT_LOOK)
       await update($, skinAtom, () => DEFAULT_SKIN)
+      await update($, infoAtom, () => ({ isOn: true, hidden: [] }))
+      await $.store.set('info', { isOn: true, hidden: [] })
       await $.store.set('look', DEFAULT_LOOK)
       await $.store.set('skin', DEFAULT_SKIN)
       await show()
       return { text: 'Usage bar reset' }
+    }
+    if (first === 'info' || first === 'thongtin') {
+      const before = await read($, infoAtom)
+      const kind = CHIP_WORDS[typedSecond] ?? CHIP_KINDS.find(k => k === typedSecond)
+      let after = before
+      if (typedSecond === '') after = { ...before, isOn: !before.isOn }
+      else if (typedSecond === 'on' || typedSecond === 'off') after = { ...before, isOn: typedSecond === 'on' }
+      else if (typedSecond === 'all') after = { isOn: true, hidden: [] }
+      else if (kind) after = { isOn: true, hidden: before.hidden.includes(kind) ? before.hidden.filter(k => k !== kind) : [...before.hidden, kind] }
+      else return { text: `info: on, off, all, ${CHIP_KINDS.join(', ')}` }
+      await update($, infoAtom, () => after)
+      await $.store.set('info', after)
+      await show()
+      const shown = CHIP_KINDS.filter(k => !after.hidden.includes(k))
+      return { text: after.isOn ? `Info row: ${shown.join(', ') || 'nothing picked'}` : 'Info row off. /usage-bar info shows it again' }
     }
     if (first === 'theme' || first === 'chude') {
       const theme = typedSecond === 'retro' ? 'retrogame' : typedSecond
@@ -168,11 +217,16 @@ export const register: Register = (on) => {
   })
 
   on('session.start', async ($, e, next) => {
-    await $.command.register({ name: 'usage-bar', description: 'Show or hide the usage bar, or change its mascot, font, color and effect', argumentHint: '[theme|mascot|age|gender|view|art|font|color|fx|list|reset]' }).catch(() => {})
+    await $.command.register({ name: 'usage-bar', description: 'Show or hide the usage bar, or change its mascot, font, color and effect', argumentHint: '[theme|mascot|info|age|gender|view|art|font|color|fx|list|reset]' }).catch(() => {})
     const hidden = (await $.store.get('isHidden').catch(() => undefined)) === true
     await update($, isHidden, () => hidden)
     const look = await $.store.get('look').catch(() => undefined)
     if (typeof look === 'object' && look !== null) await update($, lookAtom, () => ({ ...DEFAULT_LOOK, ...look }))
+    const info = await $.store.get('info').catch(() => undefined)
+    if (typeof info === 'object' && info !== null) {
+      const kept = info as { isOn?: boolean; hidden?: string[] }
+      await update($, infoAtom, () => ({ isOn: kept.isOn !== false, hidden: kept.hidden ?? [] }))
+    }
     const saved = await $.store.get('skin').catch(() => undefined)
     if (typeof saved === 'string' && (saved === 'auto' || Object.hasOwn(SKINS, saved))) await update($, skinAtom, () => saved)
     try {
@@ -241,25 +295,26 @@ export const register: Register = (on) => {
     const look = picked.fx === 'auto' ? { ...picked, fx: season(today) } : picked
     const skin = chosen === 'auto' ? zodiac(today) : chosen
     if (!s) return next(e)
-    const { Box, Text, Button } = $.ui.resolve(e)
+    const { Box, Text } = $.ui.resolve(e)
 
     const used = s.ctxPercent ?? 0
-    const left = Math.max(0, 100 - used)
     const meters: Meter[] = [
-      { label: 'Context', icon: 'chip', color: heat(used), percent: s.ctxPercent, detail: `${Math.round(left)}% left · ${fmtK(s.ctxTokens)}/${fmtK(s.ctxWindow)}` },
+      { label: 'Context', icon: 'chip', color: heat(used), percent: s.ctxPercent, detail: `${fmtK(s.ctxTokens)}/${fmtK(s.ctxWindow)}`, hint: used >= 70 ? '/compact' : undefined },
       { label: '5-hour limit', icon: 'clock', color: s.five ? heat(s.five.percent) : CYAN, percent: s.five?.percent ?? null, detail: fmtReset(s.five?.resetsAt) && `Reset ${fmtReset(s.five?.resetsAt)}` },
       { label: 'Weekly limit', icon: 'calendar', color: s.week ? heat(s.week.percent) : PURPLE, percent: s.week?.percent ?? null, detail: fmtReset(s.week?.resetsAt) && `Reset ${fmtReset(s.week?.resetsAt)}` },
     ]
+    const info = await read($, infoAtom)
+    await read($, beat)
+    const chips = info.isOn ? await figures($, info.hidden).catch(() => []) : []
     const art = e.surface === 'terminal' ? null : $.ui.resolve(e as typeof e & { surface: 'desktop' })
 
     return (
-      <Box gap="sm" alignItems="center">
+      <Box>
         {art ? (
-          <art.Svg source={banner(mood, meters, skin, look)} alt={meters.map(m => `${m.label} ${m.percent ?? '--'}%`).join(', ')} width={WIDTH} />
+          <art.Svg source={banner(mood, meters, skin, look, chips)} alt={meters.map(m => `${m.label} ${m.percent ?? '--'}%${m.hint ? ` (type ${m.hint})` : ''}`).join(', ')} width={WIDTH} />
         ) : (
-          <Text>{meters.map(m => `${m.label} ${m.percent ?? '--'}%`).join('  ·  ')}</Text>
+          <Text>{meters.map(m => `${m.label} ${m.percent ?? '--'}%${m.hint ? ` (type ${m.hint})` : ''}`).join('  ·  ')}</Text>
         )}
-        {used >= 70 ? <Button key="compact" label="Compact" onPress={() => { void $.session.compact() }} /> : null}
       </Box>
     )
   })

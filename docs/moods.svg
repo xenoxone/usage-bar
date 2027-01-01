@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1212 288" width="1212" height="288"><rect width="1212" height="288" rx="12" fill="#111827"/><svg xmlns="http://www.w3.org/2000/svg" x="10" y="8" viewBox="0 0 230 116" width="230" height="116" font-family="'Segoe UI', system-ui, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1212 288" width="1212" height="288"><rect width="1212" height="288" rx="12" fill="#111827"/><svg xmlns="http://www.w3.org/2000/svg" x="10" y="8" viewBox="0 0 230 116" width="230" height="116" font-family="'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif">
 <defs>
 <linearGradient id="d52bg" x1="0" y1="0" x2="1" y2="1">
 <stop offset="0" stop-color="#0b1026"><animate attributeName="stop-color" values="#0b1026;#1e1240;#06283a;#0b1026" dur="14s" begin="0s" repeatCount="indefinite"/></stop>
@@ -26,7 +26,7 @@
 <text x="177" y="66" font-size="14" font-weight="700" text-anchor="middle" fill="#818cf8">Standing by</text>
 <g transform="translate(0 6)"></g>
 
-</svg><text x="125" y="140" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">idle</text><svg xmlns="http://www.w3.org/2000/svg" x="250" y="8" viewBox="0 0 230 116" width="230" height="116" font-family="'Segoe UI', system-ui, sans-serif">
+</svg><text x="125" y="140" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">idle</text><svg xmlns="http://www.w3.org/2000/svg" x="250" y="8" viewBox="0 0 230 116" width="230" height="116" font-family="'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif">
 <defs>
 <linearGradient id="d53bg" x1="0" y1="0" x2="1" y2="1">
 <stop offset="0" stop-color="#0b1026"><animate attributeName="stop-color" values="#0b1026;#1e1240;#06283a;#0b1026" dur="14s" begin="0s" repeatCount="indefinite"/></stop>
@@ -54,7 +54,7 @@
 <text x="177" y="66" font-size="14" font-weight="700" text-anchor="middle" fill="#38bdf8">Listening…</text>
 <g transform="translate(0 6)"></g>
 
-</svg><text x="365" y="140" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">you are typing</text><svg xmlns="http://www.w3.org/2000/svg" x="490" y="8" viewBox="0 0 230 116" width="230" height="116" font-family="'Segoe UI', system-ui, sans-serif">
+</svg><text x="365" y="140" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">you are typing</text><svg xmlns="http://www.w3.org/2000/svg" x="490" y="8" viewBox="0 0 230 116" width="230" height="116" font-family="'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif">
 <defs>
 <linearGradient id="d54bg" x1="0" y1="0" x2="1" y2="1">
 <stop offset="0" stop-color="#0b1026"><animate attributeName="stop-color" values="#0b1026;#1e1240;#06283a;#0b1026" dur="14s" begin="0s" repeatCount="indefinite"/></stop>
@@ -82,7 +82,7 @@
 <text x="177" y="66" font-size="14" font-weight="700" text-anchor="middle" fill="#fb923c">Working…</text>
 <g transform="translate(0 6)"></g>
 
-</svg><text x="605" y="140" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">working</text><svg xmlns="http://www.w3.org/2000/svg" x="730" y="8" viewBox="0 0 230 116" width="230" height="116" font-family="'Segoe UI', system-ui, sans-serif">
+</svg><text x="605" y="140" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">working</text><svg xmlns="http://www.w3.org/2000/svg" x="730" y="8" viewBox="0 0 230 116" width="230" height="116" font-family="'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif">
 <defs>
 <linearGradient id="d55bg" x1="0" y1="0" x2="1" y2="1">
 <stop offset="0" stop-color="#0b1026"><animate attributeName="stop-color" values="#0b1026;#1e1240;#06283a;#0b1026" dur="14s" begin="0s" repeatCount="indefinite"/></stop>
@@ -110,7 +110,7 @@
 <text x="177" y="66" font-size="14" font-weight="700" text-anchor="middle" fill="#a3e635">All done</text>
 <g transform="translate(0 6)"></g>
 
-</svg><text x="845" y="140" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">done</text><svg xmlns="http://www.w3.org/2000/svg" x="970" y="8" viewBox="0 0 230 116" width="230" height="116" font-family="'Segoe UI', system-ui, sans-serif">
+</svg><text x="845" y="140" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">done</text><svg xmlns="http://www.w3.org/2000/svg" x="970" y="8" viewBox="0 0 230 116" width="230" height="116" font-family="'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif">
 <defs>
 <linearGradient id="d56bg" x1="0" y1="0" x2="1" y2="1">
 <stop offset="0" stop-color="#0b1026"><animate attributeName="stop-color" values="#0b1026;#1e1240;#06283a;#0b1026" dur="14s" begin="0s" repeatCount="indefinite"/></stop>
@@ -138,7 +138,7 @@
 <text x="177" y="66" font-size="14" font-weight="700" text-anchor="middle" fill="#facc15">Your turn?</text>
 <g transform="translate(0 6)"></g>
 
-</svg><text x="1085" y="140" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">asking you</text><svg xmlns="http://www.w3.org/2000/svg" x="10" y="146" viewBox="0 0 230 116" width="230" height="116" font-family="'Segoe UI', system-ui, sans-serif">
+</svg><text x="1085" y="140" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">asking you</text><svg xmlns="http://www.w3.org/2000/svg" x="10" y="146" viewBox="0 0 230 116" width="230" height="116" font-family="'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif">
 <defs>
 <linearGradient id="d57bg" x1="0" y1="0" x2="1" y2="1">
 <stop offset="0" stop-color="#0b1026"><animate attributeName="stop-color" values="#0b1026;#1e1240;#06283a;#0b1026" dur="14s" begin="0s" repeatCount="indefinite"/></stop>
@@ -166,7 +166,7 @@
 <text x="177" y="66" font-size="14" font-weight="700" text-anchor="middle" fill="#f87171">Uh-oh</text>
 <g transform="translate(0 6)"></g>
 
-</svg><text x="125" y="278" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">error</text><svg xmlns="http://www.w3.org/2000/svg" x="250" y="146" viewBox="0 0 230 116" width="230" height="116" font-family="'Segoe UI', system-ui, sans-serif">
+</svg><text x="125" y="278" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">error</text><svg xmlns="http://www.w3.org/2000/svg" x="250" y="146" viewBox="0 0 230 116" width="230" height="116" font-family="'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif">
 <defs>
 <linearGradient id="d58bg" x1="0" y1="0" x2="1" y2="1">
 <stop offset="0" stop-color="#0b1026"><animate attributeName="stop-color" values="#0b1026;#1e1240;#06283a;#0b1026" dur="14s" begin="0s" repeatCount="indefinite"/></stop>
@@ -194,7 +194,7 @@
 <text x="177" y="66" font-size="14" font-weight="700" text-anchor="middle" fill="#f472b6">Yay!</text>
 <g transform="translate(0 6)"></g>
 
-</svg><text x="365" y="278" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">praised</text><svg xmlns="http://www.w3.org/2000/svg" x="490" y="146" viewBox="0 0 230 116" width="230" height="116" font-family="'Segoe UI', system-ui, sans-serif">
+</svg><text x="365" y="278" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">praised</text><svg xmlns="http://www.w3.org/2000/svg" x="490" y="146" viewBox="0 0 230 116" width="230" height="116" font-family="'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif">
 <defs>
 <linearGradient id="d59bg" x1="0" y1="0" x2="1" y2="1">
 <stop offset="0" stop-color="#0b1026"><animate attributeName="stop-color" values="#0b1026;#1e1240;#06283a;#0b1026" dur="14s" begin="0s" repeatCount="indefinite"/></stop>
@@ -222,7 +222,7 @@
 <text x="177" y="66" font-size="14" font-weight="700" text-anchor="middle" fill="#60a5fa">Sorry…</text>
 <g transform="translate(0 6)"></g>
 
-</svg><text x="605" y="278" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">scolded</text><svg xmlns="http://www.w3.org/2000/svg" x="730" y="146" viewBox="0 0 230 116" width="230" height="116" font-family="'Segoe UI', system-ui, sans-serif">
+</svg><text x="605" y="278" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">scolded</text><svg xmlns="http://www.w3.org/2000/svg" x="730" y="146" viewBox="0 0 230 116" width="230" height="116" font-family="'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif">
 <defs>
 <linearGradient id="d60bg" x1="0" y1="0" x2="1" y2="1">
 <stop offset="0" stop-color="#0b1026"><animate attributeName="stop-color" values="#0b1026;#1e1240;#06283a;#0b1026" dur="14s" begin="0s" repeatCount="indefinite"/></stop>

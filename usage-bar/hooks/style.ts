@@ -4,7 +4,8 @@ import type { Look } from '../types'
 
 // Fonts already on the machine. `scale` keeps the wider ones inside their column.
 export const FONTS: Record<string, { family: string; scale: number }> = {
-  default: { family: "'Segoe UI', system-ui, sans-serif", scale: 1 },
+  default: { family: "'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif", scale: 1 },
+  segoe: { family: "'Segoe UI', system-ui, sans-serif", scale: 1 },
   tech: { family: "Bahnschrift, 'Segoe UI', sans-serif", scale: 1 },
   arial: { family: 'Arial, Helvetica, sans-serif', scale: 0.97 },
   verdana: { family: 'Verdana, Geneva, sans-serif', scale: 0.88 },

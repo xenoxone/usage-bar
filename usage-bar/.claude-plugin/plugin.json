@@ -1,1 +1,1 @@
-{ "name": "usage-bar", "version": "2.0.0", "license": "MIT", "author": { "name": "usage-bar contributors" }, "description": "Animated band above the prompt: context left, 5h and weekly limits, reset times, a Compact button and a mecha mascot with moods." }
+{ "name": "usage-bar", "version": "2.1.3", "license": "MIT", "author": { "name": "usage-bar contributors" }, "description": "Animated band above the prompt: context left, 5h and weekly limits, reset times, a /compact reminder and a mecha mascot with moods." }

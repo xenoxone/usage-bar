@@ -22,12 +22,14 @@ The band is drawn in the Claude desktop app. In a terminal it falls back to one 
 
 | Panel | Contents |
 | --- | --- |
-| **Context** | percent used, percent left, and tokens used out of the context window |
+| **Context** | percent used, and tokens used out of the context window |
 | **5-hour limit** | percent used, the reset time and the time remaining |
 | **Weekly limit** | percent used, the next weekly reset and the time remaining |
-| **Compact button** | appears once context reaches 70%, and compacts the conversation when pressed |
+| **/compact reminder** | a tag in the Context card once context reaches 70% |
 
 Each meter changes color as it fills: green below 50%, yellow from 50%, orange from 75%, red from 90%. Claude Code reports the two limits as percentages only, not token counts. Figures refresh after each turn and when a limit moves.
+
+A small row under the three cards shows the model, whether the prompt cache is still warm (a flame with the time left, or ice once it has cooled), the estimated cost of the session, its running time and the number of turns. `/usage-bar info off` hides the row, and `/usage-bar info <item>` switches one item.
 
 ## Expressions
 
@@ -110,7 +112,7 @@ Lunar New Year dates are built in up to 2035.
 ![looks](docs/looks.svg)
 
 - **Colors:** `midnight`, `ocean`, `sakura`, `forest`, `sunset`, `purple`, `graphite`
-- **Fonts:** `default`, `tech`, `arial`, `verdana`, `tahoma`, `trebuchet`, `century`, `mono`, `cascadia`, `courier`, `round`, `hand`, `serif` (fonts already on your machine; a missing one falls back)
+- **Fonts:** `default`, `segoe`, `tech`, `arial`, `verdana`, `tahoma`, `trebuchet`, `century`, `mono`, `cascadia`, `courier`, `round`, `hand`, `serif` (fonts already on your machine; a missing one falls back)
 
 ## Commands
 
@@ -118,6 +120,8 @@ Lunar New Year dates are built in up to 2035.
 | --- | --- |
 | `/usage-bar` | hide or show the band |
 | `/usage-bar list` | list every choice |
+| `/usage-bar info [on\|off\|all]` | show or hide the small row (also `thongtin`) |
+| `/usage-bar info <item>` | switch `model`, `cache`, `cost`, `time` or `turns` |
 | `/usage-bar auto` | the zodiac animal of the current lunar year (default) |
 | `/usage-bar <mascot>` | pick a mascot |
 | `/usage-bar theme <name>` | mecha, anime, donghua, chibi, superhero, retrogame, alien, moba |

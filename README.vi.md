@@ -22,12 +22,14 @@ Dải được vẽ trong app Claude desktop. Ở terminal chỉ hiện một d�
 
 | Ô | Nội dung |
 | --- | --- |
-| **Context** | % đã dùng, % còn lại, số token đã dùng trên tổng |
+| **Context** | % đã dùng, số token đã dùng trên tổng |
 | **5-hour limit** | % đã dùng, giờ reset và thời gian còn lại |
 | **Weekly limit** | % đã dùng, lần reset tuần tiếp theo và thời gian còn lại |
-| **Nút Compact** | hiện khi context từ 70%, bấm để thu gọn hội thoại |
+| **Nhắc /compact** | nhãn trong ô Context khi context từ 70% |
 
 Màu thanh đổi theo mức dùng: xanh dưới 50%, vàng từ 50%, cam từ 75%, đỏ từ 90%. Hai hạn mức chỉ có phần trăm, Claude Code không cung cấp số token. Số liệu cập nhật sau mỗi lượt và khi hạn mức thay đổi.
+
+Hàng nhỏ dưới ba ô cho biết model, bộ nhớ đệm prompt còn nóng hay không (ngọn lửa kèm thời gian còn lại, hoặc băng khi đã nguội), chi phí ước tính của phiên, thời gian phiên chạy và số lượt. `/usage-bar info off` để ẩn cả hàng, `/usage-bar info <mục>` để bật tắt từng mục.
 
 ## Biểu cảm
 
@@ -110,7 +112,7 @@ Ngày Tết được ghi sẵn đến năm 2035.
 ![màu và font](docs/looks.svg)
 
 - **Màu:** `midnight`, `ocean`, `sakura`, `forest`, `sunset`, `purple`, `graphite`
-- **Font:** `default`, `tech`, `arial`, `verdana`, `tahoma`, `trebuchet`, `century`, `mono`, `cascadia`, `courier`, `round`, `hand`, `serif` (dùng font có sẵn trên máy, thiếu thì tự thay)
+- **Font:** `default`, `segoe`, `tech`, `arial`, `verdana`, `tahoma`, `trebuchet`, `century`, `mono`, `cascadia`, `courier`, `round`, `hand`, `serif` (dùng font có sẵn trên máy, thiếu thì tự thay)
 
 ## Lệnh
 
@@ -118,6 +120,8 @@ Ngày Tết được ghi sẵn đến năm 2035.
 | --- | --- |
 | `/usage-bar` | ẩn hoặc hiện dải |
 | `/usage-bar list` | xem mọi lựa chọn |
+| `/usage-bar info [on\|off\|all]` | hiện/ẩn hàng thông tin phụ (hoặc `thongtin`) |
+| `/usage-bar info <mục>` | bật tắt `model`, `cache`, `cost`, `time`, `turns` |
 | `/usage-bar auto` | mascot theo con giáp của năm (mặc định) |
 | `/usage-bar <mascot>` | chọn mascot hoặc nhân vật |
 | `/usage-bar theme <tên>` | mecha, anime, donghua, chibi, superhero, retrogame, alien, moba |

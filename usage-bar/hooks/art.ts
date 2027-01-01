@@ -3,6 +3,8 @@ import type { Look, Mood } from '../types'
 import { background, DEFAULT_LOOK, FONTS, THEMES, trimmings, VIEWS } from './style'
 import { DEFAULT_SKIN, EXTRA_PEOPLE, EXTRA_SKINS } from './extra'
 import { anim, BASE_SKINS, move } from './skins'
+import { chipRow, slimCard } from './chips'
+import type { Chip } from './chips'
 import { body, face, headwear, holiday } from './costume'
 import { DRAWN } from './drawn'
 import type { Drawn } from './drawn'
@@ -23,7 +25,7 @@ export { DEFAULT_SKIN }
 export const WIDTH = 960
 export const HEIGHT = 116
 
-export type Meter = { label: string; icon: 'chip' | 'clock' | 'calendar'; color: string; percent: number | null; detail: string }
+export type Meter = { label: string; icon: 'chip' | 'clock' | 'calendar'; color: string; percent: number | null; detail: string; hint?: string }
 
 const MOOD_COLOR: Record<Mood, string> = { idle: '#2dd4bf', typing: '#38bdf8', working: '#fb923c', happy: '#a3e635', curious: '#facc15', error: '#f87171', praised: '#f472b6', sad: '#60a5fa', sleepy: '#a5b4fc' }
 
@@ -103,11 +105,12 @@ const meter = (m: Meter, x: number, w: number, size: number, card: string) => {
 <text x="${w}" y="44" stroke="#020617" stroke-width="2.5" font-size="${px(22)}" font-weight="800" text-anchor="end" fill="${m.color}">${m.percent === null ? '--' : `${Math.round(fill)}%`}</text>
 <rect y="55" width="${w}" height="8" rx="4" fill="#334155"/>
 <rect y="55" width="${bar}" height="8" rx="4" fill="${m.color}">${anim('opacity', '1;0.65;1', 2)}</rect>
-<text y="84" stroke="#020617" stroke-width="2.5" font-size="${px(17)}" font-weight="600" fill="#ffffff">${m.detail || 'No data yet'}</text>
+<text y="84" stroke="#020617" stroke-width="2.5" font-size="${px(17)}" font-weight="400" fill="#ffffff">${m.detail || 'No data yet'}</text>
+${m.hint ? `<rect x="${w - 76}" y="70" width="76" height="19" rx="5" fill="${m.color}"/><text x="${w - 38}" y="84" font-size="${px(14)}" font-weight="400" text-anchor="middle" fill="#0f172a" stroke="none">${m.hint}</text>` : ''}
 </g>`
 }
 
-export const banner = (mood: Mood, meters: Meter[], skin = DEFAULT_SKIN, look: Look = DEFAULT_LOOK) => {
+export const banner = (mood: Mood, meters: Meter[], skin = DEFAULT_SKIN, look: Look = DEFAULT_LOOK, chips: Chip[] = []) => {
   const font = FONTS[look.font] ?? FONTS.default!
   const theme = THEMES[look.theme] ?? THEMES.midnight!
   const glow = mood === 'idle' ? '#818cf8' : MOOD_COLOR[mood]
@@ -116,7 +119,9 @@ ${background(look, glow, mood === 'working' ? 0.35 : 1, WIDTH, HEIGHT)}
 <g clip-path="url(#frame)"><g transform="${(VIEWS[look.view] ?? VIEWS.close!).frame}">${head(mood, skin, look.fx, look.gender as Gender, look.view, look.age, look.art)}</g></g>
 ${badge(mood)}
 <text x="177" y="66" font-size="14" font-weight="700" text-anchor="middle" fill="${glow}">${caption[mood]}</text>
-<g transform="translate(0 6)">${meters.map((m, i) => meter(m, 234 + i * 242, 222, font.scale, theme.card)).join('')}</g>
+${chips.length
+  ? meters.map((m, i) => slimCard(m, icons[m.icon], 234 + i * 242, font.scale, theme.card)).join('') + chipRow(chips, font.scale)
+  : `<g transform="translate(0 6)">${meters.map((m, i) => meter(m, 234 + i * 242, 222, font.scale, theme.card)).join('')}</g>`}
 ${trimmings(look.fx, WIDTH)}
 </svg>`
 }
