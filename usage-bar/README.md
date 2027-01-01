@@ -22,7 +22,7 @@ The band is drawn in the Claude desktop app. In a terminal it falls back to one 
 | **Context** | percent used, and tokens used out of the context window |
 | **5-hour limit** | percent used, the reset time and the time remaining |
 | **Weekly limit** | percent used, the next weekly reset and the time remaining |
-| **/compact reminder** | a tag in the Context card once context reaches 70% |
+| **Compact button** | appears in the Context card once context reaches 70%, and compacts the conversation when pressed |
 
 Each meter changes color as it fills: green below 50%, yellow from 50%, orange from 75%, red from 90%. Claude Code reports the two limits as percentages only, not token counts. Figures refresh after each turn and when a limit moves.
 

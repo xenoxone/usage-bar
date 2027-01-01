@@ -25,7 +25,7 @@ Dải được vẽ trong app Claude desktop. Ở terminal chỉ hiện một d�
 | **Context** | % đã dùng, số token đã dùng trên tổng |
 | **5-hour limit** | % đã dùng, giờ reset và thời gian còn lại |
 | **Weekly limit** | % đã dùng, lần reset tuần tiếp theo và thời gian còn lại |
-| **Nhắc /compact** | nhãn trong ô Context khi context từ 70% |
+| **Nút Compact** | hiện trong ô Context khi context từ 70%, bấm để thu gọn hội thoại |
 
 Màu thanh đổi theo mức dùng: xanh dưới 50%, vàng từ 50%, cam từ 75%, đỏ từ 90%. Hai hạn mức chỉ có phần trăm, Claude Code không cung cấp số token. Số liệu cập nhật sau mỗi lượt và khi hạn mức thay đổi.
 

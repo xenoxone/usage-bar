@@ -45,7 +45,7 @@ ${stroked(look.icon, look.color, 8, 4.5, 0.6)}<text x="25" y="16" font-size="${(
   }).join('')
 }
 
-type Card = { label: string; color: string; percent: number | null; detail: string; hint?: string }
+type Card = { label: string; color: string; percent: number | null; detail: string }
 
 // A meter card squeezed to two thirds of its height.
 export const slimCard = (m: Card, icon: string, x: number, size: number, card: string) => {
@@ -55,8 +55,7 @@ export const slimCard = (m: Card, icon: string, x: number, size: number, card: s
 ${stroked(icon, m.color, 0, 25, 0.8)}<text x="27" y="40" font-size="${px(15)}" font-weight="700" fill="#f8fafc">${m.label}</text>
 <text x="222" y="41" font-size="${px(19)}" font-weight="800" text-anchor="end" fill="${m.color}">${m.percent === null ? '--' : `${Math.round(fill)}%`}</text>
 <rect y="49" width="222" height="7" rx="2" fill="#334155"/><rect y="49" width="${2.22 * fill}" height="7" rx="2" fill="${m.color}"/>
-<text y="76" font-size="${px(15)}" font-weight="400" fill="#ffffff">${m.detail || 'No data yet'}</text>
-${m.hint ? `<rect x="150" y="63" width="72" height="18" rx="5" fill="${m.color}"/><text x="186" y="76" font-size="${px(13)}" font-weight="400" text-anchor="middle" fill="#0f172a" stroke="none">${m.hint}</text>` : ''}</g>`
+<text y="76" font-size="${px(15)}" font-weight="400" fill="#ffffff">${m.detail || 'No data yet'}</text></g>`
 }
 
 // "claude-sonnet-5-6" as a person says it: "Sonnet 5.6".

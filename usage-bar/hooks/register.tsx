@@ -115,6 +115,10 @@ const RED = '#f87171'
 const CYAN = '#22d3ee'
 const PURPLE = '#c084fc'
 
+// the Compact button's own picture: small and rounded, which a Box cannot be
+const pill = (color: string) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="56" height="14" viewBox="0 0 56 14"><rect width="56" height="14" rx="4" fill="${color}"/><text x="28" y="10.5" text-anchor="middle" font-family="'Segoe UI Variable Text', 'Segoe UI', sans-serif" font-size="10.5" fill="#0f172a">Compact</text></svg>`
+
 // color by how full (used) a meter is
 const heat = (used: number) => (used >= 90 ? RED : used >= 75 ? ORANGE : used >= 50 ? YELLOW : GREEN)
 
@@ -295,11 +299,11 @@ export const register: Register = (on) => {
     const look = picked.fx === 'auto' ? { ...picked, fx: season(today) } : picked
     const skin = chosen === 'auto' ? zodiac(today) : chosen
     if (!s) return next(e)
-    const { Box, Text } = $.ui.resolve(e)
+    const { Box, Text, Button } = $.ui.resolve(e)
 
     const used = s.ctxPercent ?? 0
     const meters: Meter[] = [
-      { label: 'Context', icon: 'chip', color: heat(used), percent: s.ctxPercent, detail: `${fmtK(s.ctxTokens)}/${fmtK(s.ctxWindow)}`, hint: used >= 70 ? '/compact' : undefined },
+      { label: 'Context', icon: 'chip', color: heat(used), percent: s.ctxPercent, detail: `${fmtK(s.ctxTokens)}/${fmtK(s.ctxWindow)}` },
       { label: '5-hour limit', icon: 'clock', color: s.five ? heat(s.five.percent) : CYAN, percent: s.five?.percent ?? null, detail: fmtReset(s.five?.resetsAt) && `Reset ${fmtReset(s.five?.resetsAt)}` },
       { label: 'Weekly limit', icon: 'calendar', color: s.week ? heat(s.week.percent) : PURPLE, percent: s.week?.percent ?? null, detail: fmtReset(s.week?.resetsAt) && `Reset ${fmtReset(s.week?.resetsAt)}` },
     ]
@@ -308,13 +312,30 @@ export const register: Register = (on) => {
     const chips = info.isOn ? await figures($, info.hidden).catch(() => []) : []
     const art = e.surface === 'terminal' ? null : $.ui.resolve(e as typeof e & { surface: 'desktop' })
 
+    const said = meters.map(m => `${m.label} ${m.percent ?? '--'}%`).join(', ')
+    // where the button sits, as shares of the drawing, so that it follows the band at any width:
+    // the right end of the Context card's second line
+    const below = chips.length ? '26%' : '15%'
+
     return (
-      <Box>
-        {art ? (
-          <art.Svg source={banner(mood, meters, skin, look, chips)} alt={meters.map(m => `${m.label} ${m.percent ?? '--'}%${m.hint ? ` (type ${m.hint})` : ''}`).join(', ')} width={WIDTH} />
-        ) : (
-          <Text>{meters.map(m => `${m.label} ${m.percent ?? '--'}%${m.hint ? ` (type ${m.hint})` : ''}`).join('  ·  ')}</Text>
-        )}
+      <Box flexDirection="row">
+        <Box flexShrink={1} minWidth={0}>
+          {art ? <art.Svg source={banner(mood, meters, skin, look, chips)} alt={said} width={WIDTH} /> : <Text>{said}</Text>}
+          {used >= 70 ? (
+            // a drawing cannot be clicked, so the button is a real one laid over it
+            <Box position="absolute" top={0} bottom={0} left={0} right={0} flexDirection="column" justifyContent="flex-end">
+              {/* half of 95%: the right end of the Context card, where its percent ends */}
+              <Box width="95%">
+                <Box flexDirection="row" justifyContent="flex-end" width="50%">
+                  <Button key="compact" plain label="Compact" onPress={() => { void $.session.compact() }}>
+                    {art ? <art.Svg source={pill(heat(used))} alt="Compact" width={56} height={14} /> : <Text>Compact</Text>}
+                  </Button>
+                </Box>
+              </Box>
+              <Box height={below} />
+            </Box>
+          ) : null}
+        </Box>
       </Box>
     )
   })
